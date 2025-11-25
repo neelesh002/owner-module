@@ -1,0 +1,292 @@
+:root {
+  --primary: #0f766e;
+  --accent: #f59e0b;
+  --text: #0f172a;
+  --muted: #64748b;
+}
+
+/* =============================== */
+/* MAIN CONTAINER */
+/* =============================== */
+
+.notification-container {
+  background: #f9fafb;
+  padding: 40px;
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  overflow-x: hidden;
+}
+
+/* =============================== */
+/* CARD */
+/* =============================== */
+
+.notification-card {
+  background: #fff;
+  border-radius: 10px;
+  width: 100%;
+  max-width: 1200px;
+  padding: 25px;
+  overflow-x: visible;
+  box-shadow: 0 5px 25px rgba(0, 0, 0, 0.1);
+}
+
+/* =============================== */
+/* HEADER */
+/* =============================== */
+
+.notification-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: var(--primary);
+  color: white;
+  padding: 12px 18px;
+  border-radius: 8px 8px 0 0;
+}
+
+.notification-header h2 {
+  margin: 0;
+  font-size: 1.4rem;
+  color: white;
+}
+
+.notification-header input {
+  padding: 8px 12px;
+  border-radius: 6px;
+  border: none;
+  outline: none;
+  width: 220px;        /* ⭐ Make input smaller */
+}
+
+/* =============================== */
+/* CONTROLS */
+/* =============================== */
+
+.notification-controls {
+  margin: 15px 0;
+}
+
+.notification-controls select {
+  padding: 6px 10px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+
+/* =============================== */
+/* TABLE WRAPPER */
+/* =============================== */
+
+.notification-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* =============================== */
+/* TABLE */
+/* =============================== */
+
+.notification-table {
+  width: 100%;
+  min-width: 850px;
+  border-collapse: collapse;
+}
+
+.notification-table th,
+.notification-table td {
+  padding: 10px 8px;
+  text-align: center;
+  border: 1px solid #e5e7eb;
+}
+
+.notification-table th {
+  background-color: #0F736B !important;  /* ⭐ Same header color everywhere */
+  color: #ffffff !important;
+  font-weight: 600;
+}
+
+.notification-table tr:nth-child(even) {
+  background: #fafafa;
+}
+
+/* =============================== */
+/* STATUS BADGE */
+/* =============================== */
+
+.status {
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-weight: 500;
+}
+
+.status.pending {
+  background-color: #fef3c7;
+  color: #b45309;
+}
+
+/* =============================== */
+/* ACTION BUTTONS */
+/* =============================== */
+
+.action-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+
+.accept-btn,
+.reject-btn {
+  padding: 6px 14px;
+  border: none;
+  cursor: pointer;
+  border-radius: 6px;
+  color: white;
+  font-weight: 500;
+  transition: 0.3s ease;
+}
+
+.accept-btn {
+  background: #22c55e;
+}
+
+.reject-btn {
+  background: #ef4444;
+}
+
+.accept-btn:hover {
+  background: #16a34a;
+  transform: scale(1.05);
+}
+
+.reject-btn:hover {
+  background: #dc2626;
+  transform: scale(1.05);
+}
+
+/* =============================== */
+/* FOOTER / PAGINATION */
+/* =============================== */
+
+.notification-footer {
+  margin-top: 15px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.pagination button {
+  background: #fff;
+  border: 1px solid #ccc;
+  padding: 4px 8px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.pagination button.active {
+  background: var(--primary);
+  color: white;
+}
+
+.pagination button:hover {
+  background: var(--accent);
+  color: white;
+}
+
+/* ========================================================= */
+/* RESPONSIVE BREAKPOINTS */
+/* ========================================================= */
+
+/* ========== TABLETS ========== */
+@media (max-width: 992px) {
+  .notification-container {
+    padding: 25px;
+  }
+  .notification-card {
+    padding: 20px;
+  }
+}
+
+/* ========== MOBILE 768px ========== */
+@media (max-width: 768px) {
+  .notification-container {
+    padding: 18px;
+  }
+
+  .notification-card {
+    padding: 16px;
+  }
+
+  .notification-header {
+    flex-direction: column;
+    gap: 10px;
+    align-items: flex-start;
+  }
+
+  .notification-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+}
+
+/* ========== MOBILE 480px ========== */
+@media (max-width: 480px) {
+  .notification-card {
+    padding: 14px;
+  }
+
+  .notification-header h2 {
+    font-size: 1.1rem;
+  }
+
+  .notification-header input,
+  .notification-controls select {
+    width: 100%;
+  }
+
+  .notification-table {
+    min-width: 800px;
+  }
+
+  .pagination button {
+    font-size: 12px;
+  }
+}
+
+/* ========== SMALL MOBILE 360px ========== */
+@media (max-width: 360px) {
+  .notification-container {
+    padding: 12px;
+  }
+
+  .notification-card {
+    padding: 12px;
+  }
+
+  .notification-table {
+    min-width: 780px;
+  }
+
+  .notification-header {
+    padding: 10px;
+  }
+
+  .notification-header h2 {
+    font-size: 1rem;
+  }
+
+  .accept-btn,
+  .reject-btn {
+    padding: 5px 10px;
+    font-size: 11px;
+  }
+
+  .pagination button {
+    font-size: 10px;
+    padding: 3px 5px;
+  }
+}

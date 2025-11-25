@@ -1,0 +1,74 @@
+.table-bordered td,
+.table-bordered th {
+  border-right: 1px solid #dee2e6 !important;
+}
+
+.card.shadow {
+  transition: all 0.2s ease;
+}
+.card.shadow:hover {
+  transform: translateY(-3px);
+}
+/* -------- Table Styling -------- */
+.table-bordered td,
+.table-bordered th {
+  border-right: 1px solid #dee2e6 !important;
+  padding: 10px;
+  font-size: 0.95rem;
+  vertical-align: middle;
+}
+
+/* Make tables scrollable on small devices */
+@media (max-width: 768px) {
+  .table-responsive {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    border-radius: 8px;
+  }
+
+  .table-bordered td,
+  .table-bordered th {
+    font-size: 0.85rem;
+    white-space: nowrap;
+    padding: 8px;
+  }
+}
+
+/* -------- Card Styling -------- */
+.card.shadow {
+  transition: all 0.25s ease-in-out;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+}
+
+.card.shadow:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.12);
+}
+
+/* Card responsiveness */
+@media (max-width: 992px) {
+  .card.shadow {
+    margin-bottom: 18px;
+  }
+}
+
+@media (max-width: 768px) {
+  .card.shadow {
+    transform: none !important; /* Disable hover jump on mobile */
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+  }
+}
+
+/* Small mobile adjustments */
+@media (max-width: 480px) {
+  .card.shadow {
+    border-radius: 10px;
+    margin-bottom: 14px;
+  }
+
+  .table-bordered td,
+  .table-bordered th {
+    font-size: 0.8rem;
+  }
+}

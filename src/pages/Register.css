@@ -1,0 +1,142 @@
+/* MAIN CONTAINER */
+.register-container {
+  display: flex;
+  justify-content: center;     /* CENTER horizontally */
+  align-items: center;         /* CENTER vertically */
+  min-height: 100vh;
+  background-color: #f8f9fa;
+  font-family: "Poppins", sans-serif;
+  padding: 20px;
+}
+
+/* REGISTER FORM CARD */
+.register-form {
+  width: 100%;
+  max-width: 650px;
+  padding: 50px;
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+  animation: fadeIn 0.5s ease;
+}
+
+/* TITLE */
+.title {
+  font-size: 2.5rem;
+  color: #222;
+  margin-bottom: 10px;
+  text-align: left;
+  font-weight: 700;
+}
+
+/* SUBTITLE */
+.subtitle {
+  color: #6c757d;
+  margin-bottom: 30px;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+/* FORM FIELDS */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 20px;
+}
+
+label {
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+input {
+  padding: 12px;
+  border: 1px solid #ced4da;
+  border-radius: 6px;
+  font-size: 1rem;
+}
+
+/* ERROR */
+.input-error {
+  border-color: #dc3545 !important;
+}
+
+.error-message {
+  color: #dc3545;
+  font-size: 0.85rem;
+  margin-top: 5px;
+}
+
+/* BUTTON */
+.submit-btn {
+  margin-top: 20px;
+  padding: 14px;
+  background-color: #007bff;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  width: 100%;
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.submit-btn:hover {
+  background-color: #0056b3;
+}
+
+/* LOGIN LINK */
+.login-prompt {
+  margin-top: 15px;
+  text-align: center;
+}
+
+.login-link {
+  color: #007bff;
+  font-weight: 600;
+}
+
+/* VERIFY SECTION */
+.verify-section {
+  margin-top: 25px;
+  padding-top: 15px;
+  border-top: 1px solid #eee;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.verify-section img {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+  margin-bottom: 15px;
+  padding: 0;
+}
+
+/* REMOVE IMAGE AREA */
+.register-image {
+  display: none !important;
+}
+
+/* ANIMATION */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* RESPONSIVE */
+@media (max-width: 576px) {
+  .register-form {
+    padding: 25px;
+  }
+
+  .title {
+    font-size: 2rem;
+  }
+}

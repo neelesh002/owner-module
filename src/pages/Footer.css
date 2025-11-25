@@ -1,0 +1,101 @@
+/* ========================= */
+/* BASE FOOTER (DESKTOP) */
+/* ========================= */
+.footer {
+  background: #0e716a;
+  color: #ffffff;
+  position: fixed;
+  bottom: 0;
+
+  /* FIX: Start after Sidebar */
+  left: 260px;
+  width: calc(100% - 260px);
+
+  padding: 12px 40px;
+  min-height: 50px;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+
+  font-size: 14px;
+  font-weight: 400;
+
+  box-shadow: 0 -3px 8px rgba(0, 0, 0, 0.2);
+  z-index: 90; /* Sidebar stays above */
+}
+
+.footer-left span {
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.footer-right a {
+  color: #f59e0b;
+  text-decoration: none;
+  font-weight: 600;
+  transition: 0.3s;
+}
+.footer-right a:hover {
+  color: #fff3c4;
+}
+
+/* ========================= */
+/* TABLET — BELOW 768px */
+/* FOOTER BECOMES FULL WIDTH */
+/* ========================= */
+@media (max-width: 768px) {
+  .footer {
+    left: 0 !important;
+    width: 100% !important;
+
+    flex-direction: column;
+    text-align: center;
+
+    padding: 14px 18px;
+    font-size: 12px;
+    min-height: 65px;
+  }
+}
+
+/* ========================= */
+/* LARGE PHONES — 412px */
+/* ========================= */
+@media (max-width: 430px) {
+  .footer {
+    padding: 12px 14px;
+    font-size: 12px;
+    gap: 6px;
+  }
+
+  .footer-right a {
+    font-size: 12px;
+  }
+}
+
+/* ========================= */
+/* SMALL PHONES — 360px */
+/* ========================= */
+@media (max-width: 380px) {
+  .footer {
+    padding: 10px 12px;
+    font-size: 11px;
+    min-height: 60px;
+  }
+
+  .footer-right a {
+    font-size: 11px;
+  }
+}
+@media (max-width: 768px) {
+  .main-content {
+    margin-left: 0 !important;
+    width: 100% !important;
+  }
+
+  .footer {
+    left: 0 !important;
+    width: 100% !important;
+  }
+}

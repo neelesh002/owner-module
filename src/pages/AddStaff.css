@@ -1,0 +1,240 @@
+/* -----------------------------
+   ✅ AddStaff Form Section
+------------------------------ */
+.addstaff-form-section {
+  padding: 25px;
+  background-color: #f8f9fa;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+/* -----------------------------
+   ✅ Card Container
+------------------------------ */
+.addstaff-form-section .card {
+  border-radius: 15px;
+  border: none;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  width: 100%;
+  max-width: 800px;
+  background-color: #fff;
+  transition: transform 0.2s ease-in-out;
+}
+
+.addstaff-form-section .card:hover {
+  transform: translateY(-2px);
+}
+
+/* -----------------------------
+   ✅ Header Title
+------------------------------ */
+.addstaff-form-section .card h4 {
+  background-color: #477D52;
+  color: #fff;
+  font-weight: bold;
+  padding: 12px 0;
+  border-radius: 10px 10px 0 0;
+  text-align: center;
+  font-size: 1.4rem;
+  letter-spacing: 0.5px;
+}
+
+/* -----------------------------
+   ✅ Label and Inputs
+------------------------------ */
+.addstaff-form-section label {
+  font-weight: 500;
+  color: #333;
+  margin-bottom: 6px;
+  display: block;
+}
+
+.addstaff-form-section .form-control,
+.addstaff-form-section select {
+  border-radius: 8px;
+  border: 1px solid #ced4da;
+  padding: 10px;
+  transition: border-color 0.2s ease-in-out;
+}
+
+.addstaff-form-section .form-control:focus,
+.addstaff-form-section select:focus {
+  border-color: #477D52;
+  box-shadow: 0 0 0 0.15rem rgba(71, 125, 82, 0.25);
+}
+
+/* -----------------------------
+   ✅ Submit Button (Lifted Up)
+------------------------------ */
+.addstaff-form-section .btn-success {
+  background-color: #477D52;
+  border: none;
+  transition: 0.3s ease;
+  padding: 10px 25px;
+  border-radius: 8px;
+  font-weight: 600;
+  display: block;
+  margin: 25px auto 10px auto;
+  position: relative;
+  top: -10px;
+}
+
+.addstaff-form-section .btn-success:hover {
+  background-color: #3e6b49;
+  transform: translateY(-2px);
+}
+
+/* -----------------------------
+   ✅ Responsive Design
+------------------------------ */
+
+/* Medium devices (<= 992px) */
+@media (max-width: 992px) {
+  .addstaff-form-section {
+    padding: 20px;
+  }
+
+  .addstaff-form-section .card {
+    max-width: 650px;
+  }
+
+  .addstaff-form-section .card h4 {
+    font-size: 1.3rem;
+  }
+
+  .addstaff-form-section .btn-success {
+    top: -8px;
+  }
+}
+
+/* Small devices (<= 768px) */
+@media (max-width: 768px) {
+  .addstaff-form-section {
+    padding: 15px;
+  }
+
+  .addstaff-form-section .card {
+    max-width: 500px;
+  }
+
+  .addstaff-form-section .card h4 {
+    font-size: 1.2rem;
+  }
+
+  .addstaff-form-section .form-control,
+  .addstaff-form-section select {
+    font-size: 0.95rem;
+    padding: 8px;
+  }
+
+  .addstaff-form-section .btn-success {
+    width: 100%;
+    font-size: 1rem;
+    top: -5px;
+  }
+}
+
+/* Extra small devices (<= 576px) */
+@media (max-width: 576px) {
+  .addstaff-form-section {
+    padding: 10px;
+  }
+
+  .addstaff-form-section .card {
+    border-radius: 10px;
+    max-width: 100%;
+    box-shadow: none;
+  }
+
+  .addstaff-form-section .card h4 {
+    font-size: 1.1rem;
+  }
+
+  .addstaff-form-section label {
+    font-size: 0.9rem;
+  }
+
+  .addstaff-form-section .form-control,
+  .addstaff-form-section select {
+    font-size: 0.9rem;
+  }
+
+  .addstaff-form-section .btn-success {
+    font-size: 0.95rem;
+    padding: 8px 20px;
+    top: 0;
+  }
+}
+
+/* -----------------------------------------
+   📱 Ultra Small Devices (<= 360px)
+------------------------------------------ */
+@media (max-width: 360px) {
+  .addstaff-form-section {
+    padding: 8px;
+  }
+
+  .addstaff-form-section .card {
+    border-radius: 8px;
+    max-width: 100%;
+    padding: 8px;
+  }
+
+  .addstaff-form-section .card h4 {
+    font-size: 1rem;
+    padding: 10px 0;
+    letter-spacing: 0.3px;
+  }
+
+  .addstaff-form-section label {
+    font-size: 0.85rem;
+  }
+
+  .addstaff-form-section .form-control,
+  .addstaff-form-section select {
+    font-size: 0.85rem;
+    padding: 7px;
+  }
+
+  .addstaff-form-section .btn-success {
+    font-size: 0.9rem;
+    padding: 8px;
+    margin-top: 18px;
+    width: 100%;
+    top: 0; /* No lift on extra small phones */
+  }
+}
+.add-staff-btn {
+  background-color: #0F736B;
+  color: #fff;
+  padding: 12px 40px;
+  font-size: 15px;
+  border-radius: 8px;
+  transition: 0.3s ease;
+}
+
+.add-staff-btn:hover {
+  background-color: #13897c;
+  transform: scale(1.05);
+}
+
+/* MOBILE RESPONSIVE */
+@media (max-width: 480px) {
+  .add-staff-btn {
+    width: 100%;
+    padding: 12px 0;
+    font-size: 14px;
+    margin-bottom: 25px;
+  }
+}
+
+@media (max-width: 360px) {
+  .add-staff-btn {
+    width: 100%;
+    padding: 10px 0;
+    font-size: 13px;
+  }
+}
+

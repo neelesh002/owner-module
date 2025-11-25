@@ -1,0 +1,325 @@
+/********************************************************
+        ROOT + GLOBAL
+********************************************************/
+:root {
+  --primary: #0f766e;
+  --accent: #f59e0b;
+  --text: #0f172a;
+  --muted: #64748b;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Poppins", sans-serif;
+  background: linear-gradient(
+      rgba(255, 255, 255, 0.6),
+      rgba(255, 255, 255, 0.6)
+    ),
+    url("https://images.unsplash.com/photo-1596464716121-9bdb5d0b8a7b?w=1600&q=80&auto=format&fit=crop")
+      no-repeat center center/cover;
+  background-attachment: fixed;
+  overflow-x: hidden;
+}
+
+/********************************************************
+        LAYOUT
+********************************************************/
+.dashboard {
+  display: flex;
+  min-height: 100vh;
+  overflow: visible !important;
+}
+
+/********************************************************
+        SIDEBAR
+********************************************************/
+.sidebar {
+  width: 260px;
+  background: linear-gradient(180deg, #0f766e, #0d5d58);
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  padding: 30px 22px;
+  overflow-y: auto;
+  color: white;
+  z-index: 100;
+}
+
+.sidebar nav a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  padding: 12px 14px;
+  border-radius: 12px;
+  color: #f0fdf4;
+}
+
+/********************************************************
+        SIDEBAR TOGGLE BUTTON
+********************************************************/
+.sidebar-toggle-btn {
+  position: fixed;
+  top: 15px;
+  left: 15px;
+  z-index: 9999 !important; /* STICKY FIX */
+  width: 45px;
+  height: 45px;
+  border: none;
+  border-radius: 50%;
+  background: var(--primary);
+  color: #fff;
+  cursor: pointer;
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .sidebar-toggle-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .sidebar {
+    transform: translateX(-100%);
+    transition: 0.3s ease-in-out;
+  }
+  .sidebar.open {
+    transform: translateX(0);
+    margin-top: 66px;
+  }
+}
+
+/********************************************************
+        MAIN CONTENT (FIXED — NO SCROLL BOX)
+********************************************************/
+.main-content {
+  flex: 1;
+  margin-left: 250px;  /* same as sidebar width */
+  padding: 40px 50px;
+  
+  /* ⭐ REMOVE the scrolling that caused the toggle to move */
+  overflow-x: hidden;
+  overflow-y: visible !important;
+
+  /* ⭐ Allow page to scroll normally */
+  height: auto !important;
+
+  box-sizing: border-box;
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .main-content {
+    margin-left: 0 !important;
+    padding: 20px !important;
+
+    /* ⭐ Remove mobile scroll box too */
+    overflow-y: visible !important;
+    height: auto !important;
+  }
+}
+
+/********************************************************
+        NAVBAR (CLEANED FINAL VERSION)
+********************************************************/
+.navbar {
+  width: 100%;
+  height: 70px;
+  background: rgba(255, 255, 255, 0.85);
+  border-radius: 14px;
+  box-shadow: 0 4px 12px rgba(15, 118, 110, 0.15);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 25px;
+  padding-left: 70px; /* Space for toggle button */
+  position: sticky;
+  top: 0;
+  z-index: 300;
+  backdrop-filter: blur(10px);
+}
+
+.navbar-left h3 {
+  font-size: 1.1rem;
+  color: var(--primary);
+}
+
+.navbar-left span {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+/********************************************************
+        NAVBAR RIGHT ICONS
+********************************************************/
+.navbar-right {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-left: auto;
+}
+
+/* BELL */
+.notification-bell {
+  width: 38px;
+  height: 38px;
+  min-width: 38px;
+  background: rgba(15, 118, 110, 0.1);
+  border-radius: 50%;
+  border: 1px solid rgba(15, 118, 110, 0.25);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  position: relative;
+}
+
+.notification-bell .bell-icon {
+  font-size: 18px;
+  color: var(--primary);
+}
+
+.notification-dot {
+  width: 9px;
+  height: 9px;
+  background: var(--accent);
+  border-radius: 50%;
+  position: absolute;
+  top: 6px;
+  right: 6px;
+}
+
+/* PROFILE BUTTON */
+.profile-container {
+  position: relative;
+}
+
+.profile-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+}
+
+.profile-img {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 2px solid var(--primary);
+  object-fit: cover;
+}
+
+/********************************************************
+        DROPDOWN MENU
+********************************************************/
+.profile-dropdown {
+  position: absolute;
+  top: 48px;
+  right: 0;
+  width: 160px;
+  background: white;
+  border-radius: 12px;
+  padding: 6px 0;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+  z-index: 9999;
+}
+
+.profile-dropdown a {
+  padding: 10px 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text);
+  text-decoration: none;
+  font-size: 0.9rem;
+}
+
+.profile-dropdown a:hover {
+  background: rgba(15, 118, 110, 0.1);
+  color: var(--primary);
+}
+
+/********************************************************
+        RESPONSIVE NAVBAR
+********************************************************/
+@media (max-width: 768px) {
+  .navbar {
+    height: 62px;
+    padding-left: 70px !important;
+    padding-right: 12px;
+  }
+
+  .notification-bell {
+    width: 32px;
+    height: 32px;
+  }
+
+  .profile-img {
+    width: 32px;
+    height: 32px;
+  }
+
+  .profile-dropdown {
+    top: 42px;
+    width: 150px;
+  }
+
+  .sidebar-toggle-btn {
+    top: 26px;
+    left: 1px;
+    width: 42px;
+    height: 42px;
+  }
+}
+
+@media (max-width: 480px) {
+  .navbar {
+    padding-left: 60px !important;
+  }
+
+  .notification-bell {
+    width: 28px;
+    height: 28px;
+  }
+
+  .profile-img {
+    width: 28px;
+    height: 28px;
+  }
+
+  .profile-dropdown {
+    top: 38px;
+  }
+}
+
+@media (max-width: 360px) {
+  .navbar {
+    padding-left: 54px !important;
+  }
+
+  .notification-bell {
+    width: 26px;
+    height: 26px;
+  }
+
+  .profile-img {
+    width: 26px;
+    height: 26px;
+  }
+
+  .profile-dropdown {
+    top: 36px;
+    width: 135px;
+  }
+}
